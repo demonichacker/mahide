@@ -3,12 +3,15 @@
 import { products } from "@/lib/data"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { useState } from "react"
+import { Suspense, useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
 
 const categories = [
   { id: "all", label: "All Items", comingSoon: false },
   { id: "t-shirts", label: "T-Shirts", comingSoon: false },
-  { id: "long-sleeves", label: "Long Sleeves", comingSoon: true },
+  { id: "polos", label: "Polos", comingSoon: false },
+  { id: "long-sleeves", label: "Long Sleeves", comingSoon: false },
+  { id: "shorts", label: "Shorts", comingSoon: true },
   { id: "hoodies", label: "Hoodies", comingSoon: true },
   { id: "pants", label: "Pants", comingSoon: true },
   { id: "accessories", label: "Accessories", comingSoon: true },
@@ -19,6 +22,7 @@ const colorStyleMap: Record<string, { bg: string; border?: string }> = {
   Red: { bg: "bg-red-700" },
   Black: { bg: "bg-black" },
   White: { bg: "bg-white", border: "border border-neutral-300" },
+  "Black/Red": { bg: "bg-gradient-to-br from-black via-black to-red-700" },
   "Black/Sand": { bg: "bg-neutral-900" },
   "Black/Camo": { bg: "bg-neutral-800" },
   "Forest Green/Beige": { bg: "bg-emerald-900" },
@@ -34,45 +38,67 @@ function ProductCard({ product, index }: { product: any; index: number }) {
       ? product.colorImages[selectedColor][0]
       : product.image
 
+  const isOutOfStock = product.availability === "out_of_stock"
+  const isComingSoon = product.availability === "coming_soon"
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.08 }}
-      className="flex flex-col items-center group cursor-pointer w-64 md:w-72"
+      className="flex flex-col items-center group cursor-pointer w-full md:w-72"
     >
       {/* Product Image */}
-      <Link href={`/shop/${product.id}`}>
-        <div className="relative h-80 md:h-[420px] lg:h-[480px] w-full flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-500">
+      <Link href={`/shop/${product.id}`} className="w-full">
+        <div
+          className={`relative h-48 sm:h-64 md:h-[420px] lg:h-[480px] w-full flex items-center justify-center mb-3 md:mb-6 transition-transform duration-500 ${
+            isOutOfStock ? "" : "group-hover:scale-105"
+          }`}
+        >
           <img
             src={currentImage || "/placeholder.svg"}
             alt={product.name}
-            className={`h-full w-auto object-contain transition-opacity duration-300 ${
-              product.availability === "out_of_stock" ? "opacity-60" : "opacity-100"
+            className={`max-h-full max-w-full w-auto object-contain transition-all duration-300 ${
+              isOutOfStock ? "opacity-55" : "opacity-100"
             }`}
             style={{
-              filter: "drop-shadow(0 8px 20px rgba(0, 0, 0, 0.12))",
+              filter: isOutOfStock
+                ? "blur(6px) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.12))"
+                : "drop-shadow(0 8px 20px rgba(0, 0, 0, 0.12))",
             }}
           />
-          {product.availability === "out_of_stock" && (
-            <div className="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-              Out of Stock
+          {isOutOfStock && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span className="bg-black/85 backdrop-blur-md text-white text-[10px] md:text-xs font-black uppercase tracking-[0.15em] md:tracking-[0.2em] px-3 py-1.5 md:px-5 md:py-2.5 rounded-full shadow-lg border border-white/15">
+                Out of Stock
+              </span>
+            </div>
+          )}
+          {isComingSoon && (
+            <div className="absolute top-2 right-2 md:top-4 md:right-4 bg-black text-white text-[8px] md:text-[10px] font-black uppercase tracking-widest px-2 py-0.5 md:px-3 md:py-1 rounded-full shadow-md">
+              Coming Soon
             </div>
           )}
         </div>
       </Link>
 
       {/* Product Info */}
-      <div className="text-center w-full space-y-2">
+      <div className="text-center w-full space-y-1.5 md:space-y-2">
         <Link href={`/shop/${product.id}`}>
-          <h3 className="text-sm md:text-base font-bold uppercase tracking-widest text-black group-hover:text-neutral-500 transition-colors">
+          <h3 className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider md:tracking-widest text-black group-hover:text-neutral-500 transition-colors leading-snug">
             {product.name}
           </h3>
         </Link>
 
-        <p className="text-lg md:text-xl font-bold text-black">
-          {product.price}
-        </p>
+        {product.price ? (
+          <p className="text-sm sm:text-base md:text-xl font-bold text-black">
+            {product.price}
+          </p>
+        ) : (
+          <p className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-neutral-400">
+            Price TBA
+          </p>
+        )}
 
         {/* Color Circles */}
         {product.colors && product.colors.length > 0 && (
@@ -110,17 +136,17 @@ function ProductCard({ product, index }: { product: any; index: number }) {
         )}
 
         {/* Status */}
-        <div className="pt-1">
-          {product.availability === "out_of_stock" ? (
-            <span className="text-xs font-semibold uppercase tracking-wider text-red-500 font-bold">
+        <div className="pt-0.5 md:pt-1">
+          {isOutOfStock ? (
+            <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-red-500">
               Out of Stock
             </span>
-          ) : product.availability === "coming_soon" ? (
-            <span className="text-xs font-semibold uppercase tracking-wider text-amber-500 font-bold">
+          ) : isComingSoon ? (
+            <span className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-amber-500">
               Coming Soon
             </span>
           ) : (
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-wider text-emerald-600">
               In Stock
             </span>
           )}
@@ -128,8 +154,8 @@ function ProductCard({ product, index }: { product: any; index: number }) {
 
         {/* View Button */}
         <Link href={`/shop/${product.id}`}>
-          <button className="mt-3 text-xs uppercase font-bold tracking-widest text-black border border-black/30 px-6 py-2 hover:bg-black hover:text-white transition-all duration-300 group-hover:border-black">
-            {product.availability === "out_of_stock" ? "Out of Stock" : "View Details"}
+          <button className="mt-2 md:mt-3 text-[10px] md:text-xs uppercase font-bold tracking-widest text-black border border-black/30 px-4 py-1.5 md:px-6 md:py-2 hover:bg-black hover:text-white transition-all duration-300 group-hover:border-black">
+            {isOutOfStock ? "Out of Stock" : "View Details"}
           </button>
         </Link>
       </div>
@@ -137,8 +163,26 @@ function ProductCard({ product, index }: { product: any; index: number }) {
   )
 }
 
-export default function ShopPage() {
-  const [selectedCategory, setSelectedCategory] = useState("all")
+function ShopContent() {
+  const searchParams = useSearchParams()
+  const initialCategory = searchParams.get("category") || "all"
+  const [selectedCategory, setSelectedCategory] = useState(
+    categories.some((c) => c.id === initialCategory) ? initialCategory : "all"
+  )
+
+  useEffect(() => {
+    const paramCat = searchParams.get("category")
+    if (paramCat && categories.some((c) => c.id === paramCat)) {
+      setSelectedCategory(paramCat)
+    } else if (!paramCat) {
+      setSelectedCategory("all")
+    }
+  }, [searchParams])
+
+  const filteredProducts =
+    selectedCategory === "all"
+      ? products
+      : products.filter((p) => p.category === selectedCategory)
 
   return (
     <div className="relative min-h-screen w-full bg-white">
@@ -180,7 +224,13 @@ export default function ShopPage() {
             >
               <span>{cat.label}</span>
               {cat.comingSoon && (
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-black/10 text-neutral-600">
+                <span
+                  className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${
+                    selectedCategory === cat.id
+                      ? "bg-white/20 text-white"
+                      : "bg-black/10 text-neutral-600"
+                  }`}
+                >
                   Soon
                 </span>
               )}
@@ -192,7 +242,7 @@ export default function ShopPage() {
       {/* Products Grid */}
       <section className="px-4 py-16 pb-32">
         <div className="max-w-7xl mx-auto">
-          {selectedCategory !== "all" && selectedCategory !== "t-shirts" ? (
+          {filteredProducts.length === 0 ? (
             /* Coming soon category message */
             <motion.div
               className="flex flex-col items-center justify-center text-center py-20 space-y-4"
@@ -215,8 +265,8 @@ export default function ShopPage() {
             </motion.div>
           ) : (
             /* Products list */
-            <div className="flex flex-wrap justify-center gap-12 md:gap-16">
-              {products.map((product, index) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-16">
+              {filteredProducts.map((product, index) => (
                 <ProductCard key={product.id} product={product} index={index} />
               ))}
             </div>
@@ -224,5 +274,13 @@ export default function ShopPage() {
         </div>
       </section>
     </div>
+  )
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen w-full bg-white" />}>
+      <ShopContent />
+    </Suspense>
   )
 }
