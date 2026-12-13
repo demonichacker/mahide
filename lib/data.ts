@@ -11,10 +11,213 @@ export interface Product {
   material: string
   careInstructions: string[]
   featured?: boolean
+  category?: "t-shirts" | "polos" | "long-sleeves" | "hoodies" | "shorts" | "pants" | "accessories"
   availability?: "in_stock" | "out_of_stock" | "coming_soon"
 }
 
 export const products: Product[] = [
+  {
+    id: "essential-long-sleeve-black",
+    name: "MAHIDE Essential Long Sleeve (Black)",
+    price: "₦28,000",
+    image: "/essential-blacklong sleeves.png",
+    images: ["/essential-blacklong sleeves.png"],
+    colorImages: {
+      "Black": ["/essential-blacklong sleeves.png"],
+    },
+    description:
+      "The MAHIDE Essential Long Sleeve in Black — featuring the crimson Lion Flag graphic built from repeating MAHIDE stripe text, rampant lion crest, silver star border, and bold 'MAHIDE' wordmark on a relaxed raglan long-sleeve silhouette.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black"],
+    material: "100% Heavyweight Cotton",
+    careInstructions: [
+      "Machine wash cold inside out",
+      "Do not bleach",
+      "Hang dry in shade to preserve print",
+      "Do not iron directly on graphics",
+    ],
+    featured: true,
+    category: "long-sleeves",
+    availability: "in_stock",
+  },
+  {
+    id: "essential-long-sleeve-white",
+    name: "MAHIDE Essential Long Sleeve (White)",
+    price: "₦28,000",
+    image: "/essential-white-long.png",
+    images: ["/essential-white-long.png"],
+    colorImages: {
+      "White": ["/essential-white-long.png"],
+    },
+    description:
+      "The MAHIDE Essential Long Sleeve in White — featuring the crimson Lion Flag graphic built from repeating MAHIDE stripe text, rampant lion crest, silver star border, and bold 'MAHIDE' wordmark on a relaxed raglan long-sleeve silhouette.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["White"],
+    material: "100% Heavyweight Cotton",
+    careInstructions: [
+      "Machine wash cold inside out",
+      "Do not bleach",
+      "Hang dry in shade to preserve print",
+      "Do not iron directly on graphics",
+    ],
+    featured: true,
+    category: "long-sleeves",
+    availability: "in_stock",
+  },
+  {
+    id: "swagalomo-tee-black",
+    name: "MAHIDE \"Swagalomo\" Tee (Black)",
+    price: "₦15,000",
+    image: "/swagolomo-black-tee.png",
+    images: ["/swagolomo-black-tee.png"],
+    colorImages: {
+      "Black": ["/swagolomo-black-tee.png"],
+    },
+    description:
+      "The MAHIDE \"Swagalomo\" Tee in Black — cut to an oversized boxy fit featuring bold distressed diagonal SWAGALOMO typography with signature red X eye accents.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black"],
+    material: "100% Heavyweight Cotton",
+    careInstructions: [
+      "Machine wash cold inside out",
+      "Do not bleach",
+      "Hang dry in shade to preserve print",
+      "Do not iron directly on graphics",
+    ],
+    featured: true,
+    category: "t-shirts",
+    availability: "in_stock",
+  },
+  {
+    id: "swagalomo-tee-white",
+    name: "MAHIDE \"Swagalomo\" Tee (White)",
+    price: "₦15,000",
+    image: "/swagolomo-white-tee.png",
+    images: ["/swagolomo-white-tee.png"],
+    colorImages: {
+      "White": ["/swagolomo-white-tee.png"],
+    },
+    description:
+      "The MAHIDE \"Swagalomo\" Tee in White — cut to an oversized boxy fit featuring bold distressed diagonal SWAGALOMO typography with signature red X eye accents.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["White"],
+    material: "100% Heavyweight Cotton",
+    careInstructions: [
+      "Machine wash cold inside out",
+      "Do not bleach",
+      "Hang dry in shade to preserve print",
+      "Do not iron directly on graphics",
+    ],
+    featured: true,
+    category: "t-shirts",
+    availability: "in_stock",
+  },
+  {
+    id: "swagalomo-polo-black",
+    name: "MAHIDE \"Swagalomo\" Polo (Black)",
+    price: "",
+    image: "/swagalomo-polo-black-front.png",
+    images: ["/swagalomo-polo-black-front.png", "/swagalomo-polo-black-back.png"],
+    colorImages: {
+      "Black": ["/swagalomo-polo-black-front.png", "/swagalomo-polo-black-back.png"],
+    },
+    description:
+      "The MAHIDE \"Swagalomo\" Polo in Black — detailed with red katakana 'マヒデ' and 'EST:MMXXIV' chest typography, embroidered emblem, sleeve '8' patch, side metal eyelets, diagonal distressed SWAGALOMO graphic, and bold '88' varsity back numerals.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black"],
+    material: "100% Heavyweight Cotton Pique",
+    careInstructions: [
+      "Wash inside out with similar colors",
+      "Do not iron directly on graphics",
+      "Dry flat",
+      "Machine wash cold gentle cycle",
+    ],
+    featured: true,
+    category: "polos",
+    availability: "coming_soon",
+  },
+  {
+    id: "swagalomo-polo-white",
+    name: "MAHIDE \"Swagalomo\" Polo (White)",
+    price: "",
+    image: "/swagalomo-polo-white-front.png",
+    images: ["/swagalomo-polo-white-front.png", "/swagalomo-polo-white-back.png"],
+    colorImages: {
+      "White": ["/swagalomo-polo-white-front.png", "/swagalomo-polo-white-back.png"],
+    },
+    description:
+      "The MAHIDE \"Swagalomo\" Polo in White — contrast black collar and sleeve cuffs paired with red katakana 'マヒデ' and 'EST:MMXXIV' chest typography, sleeve '8' patch, side metal eyelets, diagonal distressed SWAGALOMO graphic, and bold '88' varsity back numerals.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["White"],
+    material: "100% Heavyweight Cotton Pique",
+    careInstructions: [
+      "Wash inside out with similar colors",
+      "Do not iron directly on graphics",
+      "Dry flat",
+      "Machine wash cold gentle cycle",
+    ],
+    featured: true,
+    category: "polos",
+    availability: "coming_soon",
+  },
+  {
+    id: "bloodline-short",
+    name: "MAHIDE \"Bloodline\" Short",
+    price: "",
+    image: "/bloodline-short-front.png",
+    images: [
+      "/bloodline-short-front.png",
+      "/bloodline-short-view1.png",
+      "/bloodline-short-view2.png",
+      "/bloodline-short-view3.png",
+    ],
+    colorImages: {
+      "Black/Red": [
+        "/bloodline-short-front.png",
+        "/bloodline-short-view1.png",
+        "/bloodline-short-view2.png",
+        "/bloodline-short-view3.png",
+      ],
+    },
+    description:
+      "The MAHIDE \"Bloodline\" Mesh Short — breathable black athletic mesh construction accented with crimson tribal side panels, striped rib-knit hem, MAHIDE court emblem patch, and detailed 'REPUBLIC OF MAHIDE' crown crest embroidery.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black/Red"],
+    material: "100% Heavyweight Breathable Athletic Mesh",
+    careInstructions: [
+      "Machine wash cold gentle cycle",
+      "Wash inside out",
+      "Do not bleach",
+      "Hang dry",
+    ],
+    featured: true,
+    category: "shorts",
+    availability: "coming_soon",
+  },
+  {
+    id: "bloodline-beanie",
+    name: "MAHIDE \"Bloodline\" Beanie",
+    price: "",
+    image: "/bloodline-beanie.png",
+    images: ["/bloodline-beanie.png"],
+    colorImages: {
+      "Black": ["/bloodline-beanie.png"],
+    },
+    description:
+      "The MAHIDE \"Bloodline\" Beanie — black ribbed-knit cuff beanie embellished with scattered crystal rhinestones and bold crimson gothic 'MAHIDE' embroidery.",
+    sizes: ["One Size"],
+    colors: ["Black"],
+    material: "100% Soft-Knit Acrylic",
+    careInstructions: [
+      "Spot clean or hand wash cold gently",
+      "Do not wring or twist",
+      "Lay flat to dry",
+      "Do not iron",
+    ],
+    featured: true,
+    category: "accessories",
+    availability: "coming_soon",
+  },
   {
     id: "jersey-polo-collection",
     name: "MAHIDE \"Motion\" Jersey Polo",
@@ -38,7 +241,8 @@ export const products: Product[] = [
       "Machine wash cold gentle cycle",
     ],
     featured: true,
-    availability: "in_stock",
+    category: "polos",
+    availability: "out_of_stock",
   },
   {
     id: "essential-tee",
@@ -62,6 +266,7 @@ export const products: Product[] = [
       "Do not iron directly on graphics",
     ],
     featured: true,
+    category: "t-shirts",
     availability: "out_of_stock",
   },
 ]

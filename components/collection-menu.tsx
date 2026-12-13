@@ -4,11 +4,13 @@ import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 
 const collections = [
-  { name: "T-Shirts", href: "/shop", isComingSoon: false },
-  { name: "Long Sleeves", href: "/shop", isComingSoon: true },
-  { name: "Hoodies", href: "/shop", isComingSoon: true },
-  { name: "Pants", href: "/shop", isComingSoon: true },
-  { name: "Accessories", href: "/shop", isComingSoon: true },
+  { name: "T-Shirts", href: "/shop?category=t-shirts", isComingSoon: false },
+  { name: "Polos", href: "/shop?category=polos", isComingSoon: false },
+  { name: "Long Sleeves", href: "/shop?category=long-sleeves", isComingSoon: false },
+  { name: "Shorts", href: "/shop?category=shorts", isComingSoon: true },
+  { name: "Hoodies", href: "/shop?category=hoodies", isComingSoon: true },
+  { name: "Pants", href: "/shop?category=pants", isComingSoon: true },
+  { name: "Accessories", href: "/shop?category=accessories", isComingSoon: true },
   { name: "View All", href: "/shop", isComingSoon: false },
 ]
 
