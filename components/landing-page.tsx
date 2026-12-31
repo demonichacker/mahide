@@ -33,7 +33,7 @@ export function LandingPage() {
           className="relative z-20 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-white/90"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>New Drop Live · EST. MMXXIV</span>
+          <span>New Year 2027 · New Drop Live</span>
         </motion.div>
 
         {/* Center Brand Statement & CTAs */}
@@ -165,7 +165,7 @@ export function LandingPage() {
                       {product.price}
                     </p>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">
-                      In Stock
+                      In Stock · 2027 Edition
                     </p>
                   </div>
                 </Link>
