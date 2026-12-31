@@ -9,11 +9,11 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true)
   const [waitlistActive, setWaitlistActive] = useState(false)
   const [countdownTarget, setCountdownTarget] = useState<string | null>(null)
-  const [isBypassed, setIsBypassed] = useState(false)
   const [lockTitle, setLockTitle] = useState("DROP LOCKED")
   const [lockMessage, setLockMessage] = useState("")
 
   const fetchSettings = async () => {
+    setLoading(true)
     try {
       // Exclude admin pages from guard checks entirely
       if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
@@ -21,15 +21,7 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
         return
       }
 
-      // Check if client has waitlist bypass set in localStorage
-      const bypass = localStorage.getItem("mahide_waitlist_bypass") === "true"
-      if (bypass) {
-        setIsBypassed(true)
-        setLoading(false)
-        return
-      }
-
-      const res = await fetch("/api/settings")
+      const res = await fetch(`/api/settings?ts=${Date.now()}`, { cache: "no-store" })
       if (res.ok) {
         const data = await res.json()
         setWaitlistActive(data.waitlistActive)
@@ -60,7 +52,7 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
   }
 
   // Bypass the guard on admin routes or if the user has bypassed waitlist
-  if (pathname.startsWith("/admin") || pathname.startsWith("/api") || !waitlistActive || isBypassed) {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/api") || !waitlistActive) {
     return <>{children}</>
   }
 
@@ -70,7 +62,6 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
       countdownTarget={countdownTarget}
       lockTitle={lockTitle}
       lockMessage={lockMessage}
-      onBypassSuccess={() => setIsBypassed(true)}
     />
   )
 }

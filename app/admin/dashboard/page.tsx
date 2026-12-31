@@ -172,17 +172,23 @@ export default function AdminDashboard() {
                       type="checkbox"
                       className="h-5 w-9 accent-primary"
                       checked={!!settings.active}
-                      onChange={(e) => setSettings((s:any)=>({...s, active: e.target.checked}))}
-                    />
-                  </label>
-
-                  <label className="block text-sm">
-                    Bypass Password
-                    <input
-                      type="text"
-                      value={settings.bypassPassword || ''}
-                      onChange={(e)=>setSettings((s:any)=>({...s, bypassPassword: e.target.value}))}
-                      className="w-full mt-1 p-2 rounded border bg-input"
+                      onChange={async (e) => {
+                        const active = e.target.checked
+                        setSettings((s:any)=>({...s, active}))
+                        try {
+                          const res = await fetch('/api/admin/settings', {
+                            method: 'PUT',
+                            headers: {'Content-Type':'application/json'},
+                            body: JSON.stringify({ active }),
+                          })
+                          const data = await res.json()
+                          if (!res.ok) throw new Error(data.error || 'Failed to update lock')
+                          toast.success(active ? 'Website locked' : 'Website unlocked')
+                          await fetchSettings()
+                        } catch (error) {
+                          toast.error(error instanceof Error ? error.message : 'Failed to update lock')
+                        }
+                      }}
                     />
                   </label>
 
@@ -254,7 +260,6 @@ export default function AdminDashboard() {
                             headers: {'Content-Type':'application/json'},
                             body: JSON.stringify({
                               active: settings.active,
-                              bypassPassword: settings.bypassPassword,
                               countdownTarget: settings.countdownTarget,
                               audioPath: settings.audioPath,
                               lockTitle: settings.lockTitle,
