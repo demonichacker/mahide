@@ -161,8 +161,13 @@ export function LandingPage() {
                     <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-black group-hover:text-neutral-500 transition-colors leading-snug">
                       {product.name}
                     </h3>
-                    <p className="text-sm sm:text-base font-extrabold text-black">
-                      {product.price}
+                    <p className="flex items-center justify-center gap-2 text-sm sm:text-base font-extrabold text-black">
+                      {product.compareAtPrice && (
+                        <span className="font-bold text-neutral-400 line-through decoration-red-500 decoration-2">
+                          {product.compareAtPrice}
+                        </span>
+                      )}
+                      <span>{product.price}</span>
                     </p>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600">
                       In Stock · 2027 Edition

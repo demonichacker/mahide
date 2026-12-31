@@ -177,7 +177,14 @@ export default function ProductDetailPage({ params }: { params: Promise<Params> 
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-black">{product.name}</h1>
                 {product.price ? (
-                  <p className="text-3xl font-bold text-black">{product.price}</p>
+                  <div className="flex items-center gap-3">
+                    {product.compareAtPrice && (
+                      <p className="text-xl font-bold text-neutral-400 line-through decoration-red-500 decoration-2">
+                        {product.compareAtPrice}
+                      </p>
+                    )}
+                    <p className="text-3xl font-bold text-black">{product.price}</p>
+                  </div>
                 ) : product.availability === "archived" ? (
                   <p className="text-sm font-bold uppercase tracking-widest text-neutral-500">
                     {product.archiveNote || "Unreleased Sample · Archive"}

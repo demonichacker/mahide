@@ -2,6 +2,7 @@ export interface Product {
   id: string
   name: string
   price: string
+  compareAtPrice?: string
   image: string
   images?: string[]
   colorImages?: Record<string, string[]>
@@ -54,7 +55,8 @@ export const products: Product[] = [
   {
     id: "bloodline-beanie",
     name: "MAHIDE \"Bloodline\" Beanie",
-    price: "₦15,000",
+    price: "₦13,000",
+    compareAtPrice: "₦15,000",
     image: "/bloodline-beanie.png",
     images: ["/bloodline-beanie.png"],
     colorImages: {
@@ -78,7 +80,8 @@ export const products: Product[] = [
   {
     id: "mahide-swag-tee",
     name: "MAHIDE \"Swag\" Tee",
-    price: "₦20,000",
+    price: "₦25,000",
+    compareAtPrice: "₦30,000",
     image: "/Black MAHIDE Swag Graphic T-Shirt.png",
     images: ["/Black MAHIDE Swag Graphic T-Shirt.png"],
     colorImages: {
@@ -103,6 +106,7 @@ export const products: Product[] = [
     id: "essential-long-sleeve-black",
     name: "MAHIDE Essential Long Sleeve (Black)",
     price: "₦30,000",
+    compareAtPrice: "₦35,000",
     image: "/essential-blacklong sleeves.png",
     images: ["/essential-blacklong sleeves.png"],
     colorImages: {
@@ -127,6 +131,7 @@ export const products: Product[] = [
     id: "essential-long-sleeve-white",
     name: "MAHIDE Essential Long Sleeve (White)",
     price: "₦30,000",
+    compareAtPrice: "₦35,000",
     image: "/essential-white-long.png",
     images: ["/essential-white-long.png"],
     colorImages: {
@@ -151,6 +156,7 @@ export const products: Product[] = [
     id: "swagalomo-tee-black",
     name: "MAHIDE \"Swagalomo\" Tee (Black)",
     price: "₦13,000",
+    compareAtPrice: "₦15,000",
     image: "/swagolomo-black-tee.png",
     images: ["/swagolomo-black-tee.png"],
     colorImages: {
@@ -175,6 +181,7 @@ export const products: Product[] = [
     id: "swagalomo-tee-white",
     name: "MAHIDE \"Swagalomo\" Tee (White)",
     price: "₦13,000",
+    compareAtPrice: "₦15,000",
     image: "/swagolomo-white-tee.png",
     images: ["/swagolomo-white-tee.png"],
     colorImages: {

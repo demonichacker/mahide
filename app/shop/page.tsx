@@ -95,8 +95,13 @@ function ProductCard({ product, index }: { product: any; index: number }) {
         </Link>
 
         {product.price ? (
-          <p className="text-sm sm:text-base md:text-xl font-bold text-black">
-            {product.price}
+          <p className="flex items-center justify-center gap-2 text-sm sm:text-base md:text-xl font-bold text-black">
+            {product.compareAtPrice && (
+              <span className="text-neutral-400 line-through decoration-red-500 decoration-2">
+                {product.compareAtPrice}
+              </span>
+            )}
+            <span>{product.price}</span>
           </p>
         ) : (
           <p className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-neutral-400">
