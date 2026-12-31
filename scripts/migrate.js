@@ -145,7 +145,7 @@ const products = [
   {
     id: "swagalomo-tee-black",
     name: "MAHIDE \"Swagalomo\" Tee (Black)",
-    price: "₦13,000",
+    price: "₦10,000",
     compareAtPrice: "₦15,000",
     image: "/swagolomo-black-tee.png",
     images: ["/swagolomo-black-tee.png"],
@@ -170,7 +170,7 @@ const products = [
   {
     id: "swagalomo-tee-white",
     name: "MAHIDE \"Swagalomo\" Tee (White)",
-    price: "₦13,000",
+    price: "₦10,000",
     compareAtPrice: "₦15,000",
     image: "/swagolomo-white-tee.png",
     images: ["/swagolomo-white-tee.png"],
