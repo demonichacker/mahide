@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const settings = await getSettings()
     const response = NextResponse.json({
-      waitlistActive: true,
+      waitlistActive: settings.active,
       countdownTarget: settings.countdownTarget || null,
       audioPath: settings.audioPath || '/bg_track.mp3',
       lockVersion: settings.lockVersion || 1,
@@ -20,7 +20,7 @@ export async function GET() {
   } catch (error) {
     console.error('Error fetching settings:', error)
     return NextResponse.json({
-      waitlistActive: true,
+      waitlistActive: false,
       countdownTarget: null,
       audioPath: '/bg_track.mp3',
       lockVersion: 1,
