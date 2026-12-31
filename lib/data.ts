@@ -22,6 +22,7 @@ export const products: Product[] = [
     id: "bloodline-short",
     name: "MAHIDE \"Bloodline\" Short",
     price: "₦20,000",
+    compareAtPrice: "₦25,000",
     image: "/bloodline-short-front.png",
     images: [
       "/bloodline-short-front.png",
