@@ -2,19 +2,23 @@
 
 import { products } from "@/lib/data"
 import Link from "next/link"
-import { motion } from "framer-motion"
-import { Suspense, useEffect, useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
+const DESKTOP_ITEMS_PER_PAGE = 5
+const MOBILE_ITEMS_PER_PAGE = 6
 
 const categories = [
   { id: "all", label: "All Items", comingSoon: false },
   { id: "t-shirts", label: "T-Shirts", comingSoon: false },
   { id: "polos", label: "Polos", comingSoon: false },
   { id: "long-sleeves", label: "Long Sleeves", comingSoon: false },
-  { id: "shorts", label: "Shorts", comingSoon: true },
+  { id: "shorts", label: "Shorts", comingSoon: false },
   { id: "hoodies", label: "Hoodies", comingSoon: true },
   { id: "pants", label: "Pants", comingSoon: true },
-  { id: "accessories", label: "Accessories", comingSoon: true },
+  { id: "accessories", label: "Accessories", comingSoon: false },
 ]
 
 const colorStyleMap: Record<string, { bg: string; border?: string }> = {
@@ -43,15 +47,15 @@ function ProductCard({ product, index }: { product: any; index: number }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.08 }}
-      className="flex flex-col items-center group cursor-pointer w-full md:w-72"
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+      className="flex flex-col items-center group cursor-pointer w-full"
     >
       {/* Product Image */}
       <Link href={`/shop/${product.id}`} className="w-full">
         <div
-          className={`relative h-48 sm:h-64 md:h-[420px] lg:h-[480px] w-full flex items-center justify-center mb-3 md:mb-6 transition-transform duration-500 ${
+          className={`relative h-48 sm:h-64 md:h-72 lg:h-72 xl:h-80 w-full flex items-center justify-center mb-3 md:mb-5 transition-transform duration-500 ${
             isOutOfStock ? "" : "group-hover:scale-105"
           }`}
         >
@@ -169,6 +173,20 @@ function ShopContent() {
   const [selectedCategory, setSelectedCategory] = useState(
     categories.some((c) => c.id === initialCategory) ? initialCategory : "all"
   )
+  const [currentPage, setCurrentPage] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(DESKTOP_ITEMS_PER_PAGE)
+  const productsSectionRef = useRef<HTMLElement | null>(null)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)")
+    const updateCount = () => {
+      setItemsPerPage(mq.matches ? MOBILE_ITEMS_PER_PAGE : DESKTOP_ITEMS_PER_PAGE)
+    }
+    updateCount()
+    mq.addEventListener("change", updateCount)
+    return () => mq.removeEventListener("change", updateCount)
+  }, [])
 
   useEffect(() => {
     const paramCat = searchParams.get("category")
@@ -177,12 +195,34 @@ function ShopContent() {
     } else if (!paramCat) {
       setSelectedCategory("all")
     }
+    setCurrentPage(1)
   }, [searchParams])
+
+  const activeProducts = products.filter((p) => p.availability !== "archived")
 
   const filteredProducts =
     selectedCategory === "all"
-      ? products
-      : products.filter((p) => p.category === selectedCategory)
+      ? activeProducts
+      : activeProducts.filter((p) => p.category === selectedCategory)
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage))
+  const safePage = Math.min(currentPage, totalPages)
+  const paginatedProducts = filteredProducts.slice(
+    (safePage - 1) * itemsPerPage,
+    safePage * itemsPerPage
+  )
+
+  const goToPage = (page: number) => {
+    const nextPage = Math.max(1, Math.min(page, totalPages))
+    if (nextPage === safePage) return
+    setCurrentPage(nextPage)
+    productsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
+  const handleCategoryChange = (catId: string) => {
+    setSelectedCategory(catId)
+    setCurrentPage(1)
+  }
 
   return (
     <div className="relative min-h-screen w-full bg-white">
@@ -215,7 +255,7 @@ function ShopContent() {
           {categories.map((cat) => (
             <button
               key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => handleCategoryChange(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                 selectedCategory === cat.id
                   ? "bg-black text-white shadow-md"
@@ -240,7 +280,25 @@ function ShopContent() {
       </section>
 
       {/* Products Grid */}
-      <section className="px-4 py-16 pb-32">
+      <section
+        ref={productsSectionRef}
+        className="px-4 py-12 md:py-16 pb-28 scroll-mt-20"
+        onTouchStart={(e) => {
+          const touch = e.touches[0]
+          touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+        }}
+        onTouchEnd={(e) => {
+          if (!touchStartRef.current || totalPages <= 1) return
+          const touch = e.changedTouches[0]
+          const dx = touch.clientX - touchStartRef.current.x
+          const dy = touch.clientY - touchStartRef.current.y
+          touchStartRef.current = null
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && safePage < totalPages) goToPage(safePage + 1)
+            if (dx > 0 && safePage > 1) goToPage(safePage - 1)
+          }
+        }}
+      >
         <div className="max-w-7xl mx-auto">
           {filteredProducts.length === 0 ? (
             /* Coming soon category message */
@@ -257,19 +315,87 @@ function ShopContent() {
                 This collection is currently in production and coming soon. Follow our Instagram for drop release alerts.
               </p>
               <button
-                onClick={() => setSelectedCategory("all")}
+                onClick={() => handleCategoryChange("all")}
                 className="mt-4 px-6 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-widest rounded-full hover:bg-neutral-800 transition-colors"
               >
                 View Available Products
               </button>
             </motion.div>
           ) : (
-            /* Products list */
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-16">
-              {filteredProducts.map((product, index) => (
-                <ProductCard key={product.id} product={product} index={index} />
-              ))}
-            </div>
+            <>
+              {/* Products list: 2 per row on mobile, 5 on a row on desktop, 5 items per page */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${selectedCategory}-${safePage}`}
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-5 lg:gap-8"
+                >
+                  {paginatedProducts.map((product, index) => (
+                    <ProductCard key={product.id} product={product} index={index} />
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* iPhone-style Page Dots & Next Page Bar */}
+              {totalPages > 1 && (
+                <div className="mt-14 flex flex-col items-center gap-3">
+                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/90 backdrop-blur-xl border border-black/15 shadow-xl text-white">
+                    <button
+                      type="button"
+                      onClick={() => goToPage(safePage - 1)}
+                      disabled={safePage === 1}
+                      aria-label="Previous page"
+                      className="w-8 h-8 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    {/* iOS Page Indicator Dots */}
+                    <div className="flex items-center gap-2 px-2">
+                      {Array.from({ length: totalPages }).map((_, idx) => {
+                        const pageNum = idx + 1
+                        const isActive = pageNum === safePage
+                        return (
+                          <button
+                            key={pageNum}
+                            type="button"
+                            onClick={() => goToPage(pageNum)}
+                            aria-label={`Page ${pageNum}`}
+                            className={`h-2 rounded-full transition-all duration-300 ${
+                              isActive
+                                ? "w-6 bg-white"
+                                : "w-2 bg-white/35 hover:bg-white/65"
+                            }`}
+                          />
+                        )
+                      })}
+                      <span className="text-[11px] tracking-[0.2em] text-white/40 pl-0.5 select-none">
+                        ···
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => goToPage(safePage + 1)}
+                      disabled={safePage === totalPages}
+                      aria-label="Next page"
+                      className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white text-black text-[11px] font-black uppercase tracking-wider hover:bg-neutral-200 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+                    Page {safePage} of {totalPages}
+                    <span className="md:hidden"> · Swipe or tap dots</span>
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

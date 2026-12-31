@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion"
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Shop", href: "/shop" },
+  { name: "Archive", href: "/archive" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ]

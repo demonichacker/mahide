@@ -92,9 +92,14 @@ export default function ProductDetailPage({ params }: { params: Promise<Params> 
     <div className="relative min-h-screen w-full bg-white text-black">
 
       {/* Back Button */}
-      <Link href="/shop" className="absolute top-20 left-6 z-30 flex items-center gap-2 text-black hover:opacity-60 transition-opacity">
+      <Link
+        href={product.availability === "archived" ? "/archive" : "/shop"}
+        className="absolute top-20 left-6 z-30 flex items-center gap-2 text-black hover:opacity-60 transition-opacity"
+      >
         <ArrowLeft className="w-4 h-4" />
-        <span className="text-sm font-semibold uppercase tracking-widest">Back to Shop</span>
+        <span className="text-sm font-semibold uppercase tracking-widest">
+          {product.availability === "archived" ? "Back to Archive" : "Back to Shop"}
+        </span>
       </Link>
 
       {/* Product Detail Section */}
@@ -173,6 +178,10 @@ export default function ProductDetailPage({ params }: { params: Promise<Params> 
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-black">{product.name}</h1>
                 {product.price ? (
                   <p className="text-3xl font-bold text-black">{product.price}</p>
+                ) : product.availability === "archived" ? (
+                  <p className="text-sm font-bold uppercase tracking-widest text-neutral-500">
+                    {product.archiveNote || "Unreleased Sample · Archive"}
+                  </p>
                 ) : (
                   <p className="text-lg font-semibold uppercase tracking-widest text-neutral-400">Price TBA</p>
                 )}
@@ -256,9 +265,19 @@ export default function ProductDetailPage({ params }: { params: Promise<Params> 
                   <p className="text-sm font-bold text-neutral-600 uppercase tracking-wider">Coming Soon</p>
                 </div>
               )}
+              {product.availability === "archived" && (
+                <div className="flex items-center gap-3 px-4 py-3 rounded bg-neutral-950 border border-neutral-800">
+                  <span className="w-2 h-2 rounded-full bg-white flex-shrink-0" />
+                  <p className="text-sm font-bold text-white uppercase tracking-wider">
+                    {product.archiveNote || "Archived · Unreleased Piece (Not For Sale)"}
+                  </p>
+                </div>
+              )}
 
               {/* Quantity Selector */}
-              {product.availability !== "out_of_stock" && product.availability !== "coming_soon" && (
+              {product.availability !== "out_of_stock" &&
+                product.availability !== "coming_soon" &&
+                product.availability !== "archived" && (
                 <div className="space-y-2">
                   <h3 className="text-sm font-bold uppercase tracking-widest text-black">Quantity</h3>
                   <div className="flex items-center gap-4 border border-neutral-200 w-fit px-4 py-3 rounded">
@@ -284,13 +303,20 @@ export default function ProductDetailPage({ params }: { params: Promise<Params> 
                 size="lg"
                 className="w-full h-14 text-base font-bold uppercase tracking-wider bg-black text-white hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2"
                 onClick={handleAddToCart}
-                disabled={product.availability === "out_of_stock" || product.availability === "coming_soon" || isAdding}
+                disabled={
+                  product.availability === "out_of_stock" ||
+                  product.availability === "coming_soon" ||
+                  product.availability === "archived" ||
+                  isAdding
+                }
               >
                 <ShoppingBag className="w-5 h-5" />
                 {product.availability === "out_of_stock"
                   ? "Out of Stock"
                   : product.availability === "coming_soon"
                   ? "Coming Soon"
+                  : product.availability === "archived"
+                  ? "Archived — Unreleased"
                   : isAdding ? "Adding..." : "Add to Cart"}
               </Button>
 

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAdminAuthenticated } from '@/lib/admin-auth'
-import { getSettingsCollection, getWaitlistCollection } from '@/lib/mongodb'
+import { getSettings, updateSettings, getWaitlistSignups } from '@/lib/store'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
@@ -9,41 +11,15 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const settingsCollection = await getSettingsCollection()
-    let waitlistSettings = await settingsCollection.findOne({ _id: 'waitlist' as any })
-
-    // If it doesn't exist, seed a default setting
-    if (!waitlistSettings) {
-      const defaultSettings = {
-        _id: 'waitlist' as any,
-        active: false,
-        bypassPassword: 'admin',
-        countdownTarget: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days from now
-        audioPath: '/bg_track.mp3',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      }
-      await settingsCollection.insertOne(defaultSettings)
-      waitlistSettings = defaultSettings
-    }
-
-    // Get the waitlist signup count
-    const waitlistCollection = await getWaitlistCollection()
-    const signupCount = await waitlistCollection.countDocuments()
+    const [settings, signups] = await Promise.all([getSettings(), getWaitlistSignups()])
 
     return NextResponse.json({
-      active: !!waitlistSettings.active,
-      bypassPassword: waitlistSettings.bypassPassword || 'admin',
-      countdownTarget: waitlistSettings.countdownTarget || '',
-      audioPath: waitlistSettings.audioPath || '/bg_track.mp3',
-      signupCount,
+      ...settings,
+      signupCount: signups.length,
     })
   } catch (error) {
     console.error('Error fetching admin settings:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch settings' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch settings' }, { status: 500 })
   }
 }
 
@@ -55,31 +31,19 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json()
-    const { active, bypassPassword, countdownTarget, audioPath } = body
+    const updated = await updateSettings({
+      active: typeof body.active === 'boolean' ? body.active : undefined,
+      bypassPassword: typeof body.bypassPassword === 'string' ? body.bypassPassword : undefined,
+      countdownTarget: typeof body.countdownTarget === 'string' ? body.countdownTarget : undefined,
+      audioPath: typeof body.audioPath === 'string' ? body.audioPath : undefined,
+      lockTitle: typeof body.lockTitle === 'string' ? body.lockTitle : undefined,
+      lockMessage: typeof body.lockMessage === 'string' ? body.lockMessage : undefined,
+    })
 
-    const settingsCollection = await getSettingsCollection()
-    
-    const result = await settingsCollection.updateOne(
-      { _id: 'waitlist' as any },
-      {
-          $set: {
-          active: !!active,
-          bypassPassword: bypassPassword || 'admin',
-          countdownTarget: countdownTarget || '',
-          audioPath: audioPath || '/bg_track.mp3',
-          updatedAt: new Date(),
-        },
-      },
-      { upsert: true }
-    )
-
-    return NextResponse.json({ success: true, matchedCount: result.matchedCount, modifiedCount: result.modifiedCount })
+    return NextResponse.json({ success: true, settings: updated })
   } catch (error) {
     console.error('Error updating settings:', error)
-    return NextResponse.json(
-      { error: 'Failed to update settings' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to update settings' }, { status: 500 })
   }
 }
 

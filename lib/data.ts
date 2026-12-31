@@ -12,10 +12,93 @@ export interface Product {
   careInstructions: string[]
   featured?: boolean
   category?: "t-shirts" | "polos" | "long-sleeves" | "hoodies" | "shorts" | "pants" | "accessories"
-  availability?: "in_stock" | "out_of_stock" | "coming_soon"
+  availability?: "in_stock" | "out_of_stock" | "coming_soon" | "archived"
+  archiveNote?: string
 }
 
 export const products: Product[] = [
+  {
+    id: "bloodline-short",
+    name: "MAHIDE \"Bloodline\" Short",
+    price: "₦20,000",
+    image: "/bloodline-short-front.png",
+    images: [
+      "/bloodline-short-front.png",
+      "/bloodline-short-view1.png",
+      "/bloodline-short-view2.png",
+      "/bloodline-short-view3.png",
+    ],
+    colorImages: {
+      "Black/Red": [
+        "/bloodline-short-front.png",
+        "/bloodline-short-view1.png",
+        "/bloodline-short-view2.png",
+        "/bloodline-short-view3.png",
+      ],
+    },
+    description:
+      "The MAHIDE \"Bloodline\" Mesh Short — breathable black athletic mesh construction accented with crimson tribal side panels, striped rib-knit hem, MAHIDE court emblem patch, and detailed 'REPUBLIC OF MAHIDE' crown crest embroidery.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black/Red"],
+    material: "100% Heavyweight Breathable Athletic Mesh",
+    careInstructions: [
+      "Machine wash cold gentle cycle",
+      "Wash inside out",
+      "Do not bleach",
+      "Hang dry",
+    ],
+    featured: true,
+    category: "shorts",
+    availability: "in_stock",
+  },
+  {
+    id: "bloodline-beanie",
+    name: "MAHIDE \"Bloodline\" Beanie",
+    price: "₦15,000",
+    image: "/bloodline-beanie.png",
+    images: ["/bloodline-beanie.png"],
+    colorImages: {
+      "Black": ["/bloodline-beanie.png"],
+    },
+    description:
+      "The MAHIDE \"Bloodline\" Beanie — black ribbed-knit cuff beanie embellished with scattered crystal rhinestones and bold crimson gothic 'MAHIDE' embroidery.",
+    sizes: ["One Size"],
+    colors: ["Black"],
+    material: "100% Soft-Knit Acrylic",
+    careInstructions: [
+      "Spot clean or hand wash cold gently",
+      "Do not wring or twist",
+      "Lay flat to dry",
+      "Do not iron",
+    ],
+    featured: true,
+    category: "accessories",
+    availability: "in_stock",
+  },
+  {
+    id: "mahide-swag-tee",
+    name: "MAHIDE \"Swag\" Tee",
+    price: "₦25,000",
+    image: "/Black MAHIDE Swag Graphic T-Shirt.png",
+    images: ["/Black MAHIDE Swag Graphic T-Shirt.png"],
+    colorImages: {
+      "Black": ["/Black MAHIDE Swag Graphic T-Shirt.png"],
+    },
+    description:
+      "The MAHIDE \"Swag\" Graphic Tee in Black — boxy heavyweight cotton silhouette featuring cracked-ink MAHIDE block typography with a crimson accent block, distressed halftone '#SWAG' graphic, and a woven red MAHIDE AUTHENTIC hem label.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Black"],
+    material: "100% Heavyweight Cotton",
+    careInstructions: [
+      "Machine wash cold inside out",
+      "Do not bleach",
+      "Hang dry in shade to preserve print",
+      "Do not iron directly on graphics",
+    ],
+    featured: true,
+    category: "t-shirts",
+    availability: "in_stock",
+  },
   {
     id: "essential-long-sleeve-black",
     name: "MAHIDE Essential Long Sleeve (Black)",
@@ -134,7 +217,8 @@ export const products: Product[] = [
     ],
     featured: true,
     category: "polos",
-    availability: "coming_soon",
+    availability: "archived",
+    archiveNote: "Unreleased Sample · Vaulted Drop",
   },
   {
     id: "swagalomo-polo-white",
@@ -158,65 +242,8 @@ export const products: Product[] = [
     ],
     featured: true,
     category: "polos",
-    availability: "coming_soon",
-  },
-  {
-    id: "bloodline-short",
-    name: "MAHIDE \"Bloodline\" Short",
-    price: "",
-    image: "/bloodline-short-front.png",
-    images: [
-      "/bloodline-short-front.png",
-      "/bloodline-short-view1.png",
-      "/bloodline-short-view2.png",
-      "/bloodline-short-view3.png",
-    ],
-    colorImages: {
-      "Black/Red": [
-        "/bloodline-short-front.png",
-        "/bloodline-short-view1.png",
-        "/bloodline-short-view2.png",
-        "/bloodline-short-view3.png",
-      ],
-    },
-    description:
-      "The MAHIDE \"Bloodline\" Mesh Short — breathable black athletic mesh construction accented with crimson tribal side panels, striped rib-knit hem, MAHIDE court emblem patch, and detailed 'REPUBLIC OF MAHIDE' crown crest embroidery.",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["Black/Red"],
-    material: "100% Heavyweight Breathable Athletic Mesh",
-    careInstructions: [
-      "Machine wash cold gentle cycle",
-      "Wash inside out",
-      "Do not bleach",
-      "Hang dry",
-    ],
-    featured: true,
-    category: "shorts",
-    availability: "coming_soon",
-  },
-  {
-    id: "bloodline-beanie",
-    name: "MAHIDE \"Bloodline\" Beanie",
-    price: "",
-    image: "/bloodline-beanie.png",
-    images: ["/bloodline-beanie.png"],
-    colorImages: {
-      "Black": ["/bloodline-beanie.png"],
-    },
-    description:
-      "The MAHIDE \"Bloodline\" Beanie — black ribbed-knit cuff beanie embellished with scattered crystal rhinestones and bold crimson gothic 'MAHIDE' embroidery.",
-    sizes: ["One Size"],
-    colors: ["Black"],
-    material: "100% Soft-Knit Acrylic",
-    careInstructions: [
-      "Spot clean or hand wash cold gently",
-      "Do not wring or twist",
-      "Lay flat to dry",
-      "Do not iron",
-    ],
-    featured: true,
-    category: "accessories",
-    availability: "coming_soon",
+    availability: "archived",
+    archiveNote: "Unreleased Sample · Vaulted Drop",
   },
   {
     id: "jersey-polo-collection",

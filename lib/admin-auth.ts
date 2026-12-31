@@ -13,12 +13,13 @@ export function validateAdminPassword(password: string): boolean {
   return password === ADMIN_PASSWORD
 }
 
-export async function setAdminCookie() {
+export async function setAdminCookie(isHttps = false) {
   const cookieStore = await cookies()
   cookieStore.set('admin_token', ADMIN_SECRET_KEY, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     sameSite: 'lax',
+    path: '/',
     maxAge: 7 * 24 * 60 * 60, // 7 days
   })
 }

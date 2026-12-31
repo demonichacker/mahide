@@ -7,10 +7,11 @@ const collections = [
   { name: "T-Shirts", href: "/shop?category=t-shirts", isComingSoon: false },
   { name: "Polos", href: "/shop?category=polos", isComingSoon: false },
   { name: "Long Sleeves", href: "/shop?category=long-sleeves", isComingSoon: false },
-  { name: "Shorts", href: "/shop?category=shorts", isComingSoon: true },
+  { name: "Shorts", href: "/shop?category=shorts", isComingSoon: false },
   { name: "Hoodies", href: "/shop?category=hoodies", isComingSoon: true },
   { name: "Pants", href: "/shop?category=pants", isComingSoon: true },
-  { name: "Accessories", href: "/shop?category=accessories", isComingSoon: true },
+  { name: "Accessories", href: "/shop?category=accessories", isComingSoon: false },
+  { name: "Archive", href: "/archive", isComingSoon: false, badge: "Vault" },
   { name: "View All", href: "/shop", isComingSoon: false },
 ]
 
@@ -62,6 +63,11 @@ export function CollectionMenu({ isOpen, onClose }: CollectionMenuProps) {
                     {collection.isComingSoon && (
                       <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-neutral-300 border border-white/15">
                         Coming Soon
+                      </span>
+                    )}
+                    {"badge" in collection && collection.badge && (
+                      <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-black">
+                        {collection.badge}
                       </span>
                     )}
                   </Link>

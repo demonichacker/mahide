@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSettingsCollection } from '@/lib/mongodb'
+import { getSettings } from '@/lib/store'
+
+export const dynamic = 'force-dynamic'
 
 export async function POST(request: NextRequest) {
   try {
@@ -9,13 +11,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Password is required' }, { status: 400 })
     }
 
-    const settingsCollection = await getSettingsCollection()
-    const waitlistSettings = await settingsCollection.findOne({ _id: 'waitlist' as any })
-
-    const correctPassword = waitlistSettings?.bypassPassword || 'admin'
+    const settings = await getSettings()
+    const correctPassword = settings.bypassPassword || 'admin'
 
     if (password === correctPassword) {
-      return NextResponse.json({ success: true })
+      return NextResponse.json({
+        success: true,
+        lockVersion: settings.lockVersion || 1,
+      })
     }
 
     return NextResponse.json({ success: false, error: 'Incorrect password' }, { status: 400 })

@@ -5,11 +5,12 @@ import { BackgroundSlideshow } from "./background-slideshow"
 import { BackgroundAudio } from "./background-audio"
 import { products } from "@/lib/data"
 import Link from "next/link"
-import { ArrowRight, ArrowDown, Sparkles } from "lucide-react"
+import { ArrowRight, ArrowDown, Sparkles, Archive } from "lucide-react"
 
 export function LandingPage() {
   const inStockProducts = products.filter((p) => p.availability === "in_stock")
   const comingSoonProducts = products.filter((p) => p.availability === "coming_soon")
+  const archivedProducts = products.filter((p) => p.availability === "archived")
 
   return (
     <div className="relative w-full">
@@ -132,7 +133,7 @@ export function LandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 md:gap-8">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-10">
             {inStockProducts.map((product, index) => (
               <motion.div
                 key={product.id}
@@ -140,7 +141,7 @@ export function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group"
+                className="group w-full md:w-64 lg:w-72"
               >
                 <Link href={`/shop/${product.id}`} className="block">
                   <div className="relative h-48 sm:h-64 md:h-80 w-full flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-105">
@@ -172,67 +173,140 @@ export function LandingPage() {
       </section>
 
       {/* 3. Upcoming Drops — Coming Soon Preview */}
-      <section className="relative z-20 bg-neutral-950 text-white py-16 sm:py-24 px-4 sm:px-6 border-t border-white/10">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-10 sm:mb-14">
-            <div>
-              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400 mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                Next Wave · Swagalomo &amp; Bloodline
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase">
-                Coming Soon
-              </h2>
+      {comingSoonProducts.length > 0 && (
+        <section className="relative z-20 bg-neutral-950 text-white py-16 sm:py-24 px-4 sm:px-6 border-t border-white/10">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-10 sm:mb-14">
+              <div>
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400 mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Next Wave · Bloodline
+                </span>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase">
+                  Coming Soon
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-xs font-light">
+                Preview upcoming pieces ahead of drop day. Tap any piece to inspect every angle.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-400 max-w-xs font-light">
-              Preview upcoming pieces ahead of drop day. Tap any piece to inspect every angle.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 md:gap-8">
-            {comingSoonProducts.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group"
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-10">
+              {comingSoonProducts.map((product, index) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="group w-full md:w-72"
+                >
+                  <Link href={`/shop/${product.id}`} className="block">
+                    <div className="relative h-48 sm:h-64 md:h-80 w-full rounded-2xl bg-white p-3 sm:p-5 flex items-center justify-center mb-4 overflow-hidden transition-transform duration-500 group-hover:scale-[1.03]">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="max-h-full max-w-full w-auto object-contain"
+                      />
+                      <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-black text-white text-[8px] sm:text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
+                        Soon
+                      </span>
+                    </div>
+                    <div className="text-center space-y-1">
+                      <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white group-hover:text-neutral-300 transition-colors leading-snug">
+                        {product.name}
+                      </h3>
+                      {product.price && (
+                        <p className="text-sm sm:text-base font-extrabold text-white">
+                          {product.price}
+                        </p>
+                      )}
+                      <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400">
+                        Coming Soon
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. The Archive — Unreleased Vault */}
+      {archivedProducts.length > 0 && (
+        <section className="relative z-20 bg-black text-white py-16 sm:py-24 px-4 sm:px-6 border-t border-white/10">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-10 sm:mb-14">
+              <div>
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-neutral-400 mb-2">
+                  <Archive className="w-3.5 h-3.5" />
+                  Vaulted Drops · Never Released
+                </span>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase">
+                  The Archive
+                </h2>
+              </div>
+              <Link
+                href="/archive"
+                className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-white hover:text-neutral-400 transition-colors"
               >
-                <Link href={`/shop/${product.id}`} className="block">
-                  <div className="relative h-48 sm:h-64 md:h-80 w-full rounded-2xl bg-white p-3 sm:p-5 flex items-center justify-center mb-4 overflow-hidden transition-transform duration-500 group-hover:scale-[1.03]">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="max-h-full max-w-full w-auto object-contain"
-                    />
-                    <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-black text-white text-[8px] sm:text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
-                      Soon
-                    </span>
-                  </div>
-                  <div className="text-center space-y-1">
-                    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white group-hover:text-neutral-300 transition-colors leading-snug">
-                      {product.name}
-                    </h3>
-                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400">
-                      Coming Soon
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-12 sm:mt-16 flex justify-center">
-            <Link href="/shop">
-              <button className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black text-xs sm:text-sm font-black uppercase tracking-[0.2em] hover:bg-neutral-200 transition-colors">
-                <span>View Full Collection</span>
+                <span>Open Archive</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
-            </Link>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-10">
+              {archivedProducts.map((product, index) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="group w-full md:w-72"
+                >
+                  <Link href={`/shop/${product.id}`} className="block">
+                    <div className="relative h-48 sm:h-64 md:h-80 w-full rounded-2xl bg-white p-3 sm:p-5 flex items-center justify-center mb-4 overflow-hidden transition-transform duration-500 group-hover:scale-[1.03]">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="max-h-full max-w-full w-auto object-contain"
+                      />
+                      <span className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-black text-white text-[8px] sm:text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
+                        Archived
+                      </span>
+                    </div>
+                    <div className="text-center space-y-1">
+                      <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white group-hover:text-neutral-300 transition-colors leading-snug">
+                        {product.name}
+                      </h3>
+                      <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-neutral-400">
+                        Unreleased Sample
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-12 sm:mt-16 flex flex-wrap justify-center gap-4">
+              <Link href="/archive">
+                <button className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/30 text-white text-xs sm:text-sm font-black uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors">
+                  <span>Enter Archive</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </Link>
+              <Link href="/shop">
+                <button className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black text-xs sm:text-sm font-black uppercase tracking-[0.2em] hover:bg-neutral-200 transition-colors">
+                  <span>View Full Shop</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   )
 }
