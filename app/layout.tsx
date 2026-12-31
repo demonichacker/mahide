@@ -8,6 +8,7 @@ import { PageFadeIn } from "@/components/page-fade-in"
 import { ThemeProvider } from "@/components/theme-provider"
 import { CartProvider } from "@/context/cart-context"
 import { MahideLoader } from "@/components/mahide-loader"
+import { WaitlistGuard } from "@/components/waitlist-guard"
 
 
 export const metadata: Metadata = {
@@ -35,12 +36,14 @@ export default function RootLayout({
             defaultTheme="dark"
             enableSystem={false}
           >
-            <MahideLoader />
-            <Navbar />
-            <main className="pt-16">
-              <PageFadeIn>{children}</PageFadeIn>
-            </main>
-            <Footer />
+            <WaitlistGuard>
+              <MahideLoader />
+              <Navbar />
+              <main className="pt-16">
+                <PageFadeIn>{children}</PageFadeIn>
+              </main>
+              <Footer />
+            </WaitlistGuard>
             <Analytics />
           </ThemeProvider>
         </CartProvider>

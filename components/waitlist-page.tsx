@@ -9,10 +9,12 @@ import { toast } from "sonner"
 
 interface WaitlistPageProps {
   countdownTarget: string | null
+  lockTitle?: string
+  lockMessage?: string
   onBypassSuccess: () => void
 }
 
-export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageProps) {
+export function WaitlistPage({ countdownTarget, lockTitle = "DROP LOCKED", lockMessage, onBypassSuccess }: WaitlistPageProps) {
   // Countdown state
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
   
@@ -22,11 +24,11 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
   const [verifyingPassword, setVerifyingPassword] = useState(false)
 
   // Registration state
-  const [firstName, setFirstName] = useState("")
   const [email, setEmail] = useState("")
-  const [phoneNumber, setPhoneNumber] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const [registered, setRegistered] = useState(false)
+  const [firstName, setFirstName] = useState("")
+  const [phoneNumber, setPhoneNumber] = useState("")
 
   // Calculate countdown
   useEffect(() => {
@@ -85,8 +87,8 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
   // Handle waitlist signup submission
   const handleSignupSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!firstName || !email || !phoneNumber) {
-      toast.error("Please fill in all fields")
+    if (!email) {
+      toast.error("Please enter your email address")
       return
     }
 
@@ -95,7 +97,7 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
       const res = await fetch("/api/settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName, email, phoneNumber }),
+        body: JSON.stringify({ firstName: firstName || "Website Visitor", email, phoneNumber: phoneNumber || "Not provided" }),
       })
 
       const data = await res.json()
@@ -166,9 +168,9 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
                     <div className="w-12 h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center mx-auto mb-4">
                       <Lock className="w-5 h-5 text-neutral-300" />
                     </div>
-                    <h2 className="text-xl font-bold tracking-tight">Locked Drop</h2>
+                    <h2 className="text-xl font-bold tracking-tight">{lockTitle}</h2>
                     <p className="text-xs text-neutral-400 max-w-xs mx-auto">
-                      Enter password to bypass the waitlist check and browse the website shop.
+                      {lockMessage || "Enter password to bypass the waitlist check and browse the website shop."}
                     </p>
                   </div>
 
@@ -201,6 +203,25 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
                   exit={{ opacity: 0, y: -15 }}
                   className="space-y-10"
                 >
+                  <div className="text-center" style={{ perspective: "700px" }}>
+                    <motion.div
+                      animate={{ y: [0, -8, 0], rotateY: [-8, 8, -8] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                      className="relative mx-auto w-28 h-28 rounded-[2rem] border border-white/20 bg-gradient-to-br from-white/20 via-neutral-800/70 to-black shadow-[0_30px_70px_rgba(0,0,0,.75)]"
+                      style={{ transformStyle: "preserve-3d" }}
+                    >
+                      <div className="absolute inset-2 rounded-[1.55rem] border border-white/10" />
+                      <div className="absolute left-1/2 -top-10 h-12 w-16 -translate-x-1/2 rounded-t-full border-[8px] border-b-0 border-neutral-300/90" />
+                      <div className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 shadow-[inset_0_0_20px_rgba(255,255,255,.12)]">
+                        <Lock className="h-6 w-6 text-white" strokeWidth={1.5} />
+                      </div>
+                    </motion.div>
+                    <h2 className="mt-6 text-2xl font-black tracking-[0.22em] text-white">{lockTitle}</h2>
+                    {lockMessage && (
+                      <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-neutral-400">{lockMessage}</p>
+                    )}
+                  </div>
+
                   {/* Countdown Timer */}
                   <div className="text-center space-y-4">
                     <h2 className="text-xs font-black tracking-[0.2em] uppercase text-neutral-400">Next drop in</h2>
@@ -248,7 +269,7 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
                         <div className="space-y-1">
                           <h4 className="text-sm font-bold">You are on the list!</h4>
                           <p className="text-xs text-neutral-400">
-                            We'll text and email you early access as soon as the site opens back up.
+                            We'll email you early access as soon as the site opens back up.
                           </p>
                         </div>
                       </motion.div>
@@ -256,38 +277,21 @@ export function WaitlistPage({ countdownTarget, onBypassSuccess }: WaitlistPageP
                       /* Form layout */
                       <form onSubmit={handleSignupSubmit} className="space-y-3.5 max-w-sm mx-auto">
                         <input
-                          type="text"
-                          placeholder="FIRST NAME"
-                          value={firstName}
-                          onChange={(e) => setFirstName(e.target.value)}
-                          className="w-full bg-neutral-900/80 border border-white/10 rounded h-11 px-4 text-xs font-semibold tracking-wider placeholder-neutral-500 uppercase focus:outline-none focus:border-white transition-all text-white"
-                          disabled={submitting}
-                          required
-                        />
-                        <input
                           type="email"
-                          placeholder="EMAIL ADDRESS"
+                          placeholder="DROP YOUR EMAIL"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="w-full bg-neutral-900/80 border border-white/10 rounded h-11 px-4 text-xs font-semibold tracking-wider placeholder-neutral-500 uppercase focus:outline-none focus:border-white transition-all text-white"
-                          disabled={submitting}
-                          required
-                        />
-                        <input
-                          type="tel"
-                          placeholder="PHONE NUMBER"
-                          value={phoneNumber}
-                          onChange={(e) => setPhoneNumber(e.target.value)}
-                          className="w-full bg-neutral-900/80 border border-white/10 rounded h-11 px-4 text-xs font-semibold tracking-wider placeholder-neutral-500 uppercase focus:outline-none focus:border-white transition-all text-white"
+                          className="w-full bg-neutral-900/80 border border-white/15 rounded-full h-14 px-5 text-sm font-semibold tracking-wide placeholder-neutral-500 focus:outline-none focus:border-white focus:ring-1 focus:ring-white transition-all text-white text-center"
                           disabled={submitting}
                           required
                         />
                         <Button
                           type="submit"
                           disabled={submitting}
-                          className="w-full h-11 uppercase text-xs font-bold tracking-widest bg-white text-black hover:bg-neutral-200 transition-colors"
+                          className="w-full h-14 rounded-full uppercase text-xs font-bold tracking-[0.18em] bg-white text-black hover:bg-neutral-200 transition-colors"
                         >
-                          {submitting ? "Signing up..." : "Join List"}
+                          {submitting ? "Joining..." : "Join The Waitlist"}
+                          <ArrowRight className="w-4 h-4 ml-2" />
                         </Button>
                       </form>
                     )}

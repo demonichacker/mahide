@@ -136,7 +136,7 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleEditProduct = (product: Product) => {
+  const handleEditProduct = (product: any) => {
     setEditingProduct(product)
     setShowForm(true)
   }
@@ -163,10 +163,14 @@ export default function AdminDashboard() {
               <h3 className="text-lg font-semibold mb-3">Site Settings</h3>
               {settings ? (
                 <div className="space-y-3">
-                  <label className="flex items-center justify-between gap-3">
-                    <span className="text-sm">Waitlist Active</span>
+                  <label className="flex items-center justify-between gap-3 rounded-lg border p-3">
+                    <div>
+                      <span className="block text-sm font-semibold">Lock Website</span>
+                      <span className="text-xs text-muted-foreground">Show the waitlist page to visitors</span>
+                    </div>
                     <input
                       type="checkbox"
+                      className="h-5 w-9 accent-primary"
                       checked={!!settings.active}
                       onChange={(e) => setSettings((s:any)=>({...s, active: e.target.checked}))}
                     />
@@ -215,6 +219,30 @@ export default function AdminDashboard() {
                     {settings.audioPath && <div className="text-xs text-muted-foreground mt-1">Current: {settings.audioPath}</div>}
                   </label>
 
+                  <label className="block text-sm">
+                    Lock Title
+                    <input
+                      type="text"
+                      value={settings.lockTitle || 'DROP LOCKED'}
+                      onChange={(e)=>setSettings((s:any)=>({...s, lockTitle: e.target.value}))}
+                      className="w-full mt-1 p-2 rounded border bg-input"
+                    />
+                  </label>
+
+                  <label className="block text-sm">
+                    Lock Message
+                    <textarea
+                      value={settings.lockMessage || ''}
+                      onChange={(e)=>setSettings((s:any)=>({...s, lockMessage: e.target.value}))}
+                      className="w-full mt-1 p-2 rounded border bg-input min-h-20"
+                    />
+                  </label>
+
+                  <div className="rounded-lg border p-3 text-sm">
+                    <span className="text-muted-foreground">Waitlist signups</span>
+                    <div className="mt-1 text-2xl font-bold">{settings.signupCount ?? 0}</div>
+                  </div>
+
                   <div className="flex gap-2">
                     <button
                       disabled={savingSettings}
@@ -229,6 +257,8 @@ export default function AdminDashboard() {
                               bypassPassword: settings.bypassPassword,
                               countdownTarget: settings.countdownTarget,
                               audioPath: settings.audioPath,
+                              lockTitle: settings.lockTitle,
+                              lockMessage: settings.lockMessage,
                             })
                           })
                           const d = await res.json()

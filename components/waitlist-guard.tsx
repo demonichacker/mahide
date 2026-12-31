@@ -10,6 +10,8 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
   const [waitlistActive, setWaitlistActive] = useState(false)
   const [countdownTarget, setCountdownTarget] = useState<string | null>(null)
   const [isBypassed, setIsBypassed] = useState(false)
+  const [lockTitle, setLockTitle] = useState("DROP LOCKED")
+  const [lockMessage, setLockMessage] = useState("")
 
   const fetchSettings = async () => {
     try {
@@ -32,6 +34,8 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
         const data = await res.json()
         setWaitlistActive(data.waitlistActive)
         setCountdownTarget(data.countdownTarget)
+        setLockTitle(data.lockTitle || "DROP LOCKED")
+        setLockMessage(data.lockMessage || "")
       }
     } catch (error) {
       console.error("Failed to load settings:", error)
@@ -64,6 +68,8 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
   return (
     <WaitlistPage
       countdownTarget={countdownTarget}
+      lockTitle={lockTitle}
+      lockMessage={lockMessage}
       onBypassSuccess={() => setIsBypassed(true)}
     />
   )
