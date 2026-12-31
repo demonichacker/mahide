@@ -240,6 +240,11 @@ export function WaitlistPage({ countdownTarget, lockTitle = "DROP LOCKED", lockM
             <p className="text-[8px] uppercase tracking-widest text-neutral-600">
               &copy; {new Date().getFullYear()} MAHIDE COLLECTION. ALL RIGHTS RESERVED.
             </p>
+            <div className="flex items-center gap-3 text-[7px] uppercase tracking-[0.18em] text-neutral-700">
+              <a href="/admin/login" className="hover:text-neutral-400 transition-colors" aria-label="Admin settings">
+                Admin
+              </a>
+            </div>
           </div>
         </div>
 

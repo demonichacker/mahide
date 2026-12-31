@@ -13,7 +13,6 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
   const [lockMessage, setLockMessage] = useState("")
 
   const fetchSettings = async () => {
-    setLoading(true)
     try {
       // Exclude admin pages from guard checks entirely
       if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
@@ -31,6 +30,7 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
       }
     } catch (error) {
       console.error("Failed to load settings:", error)
+      setWaitlistActive(true)
     } finally {
       setLoading(false)
     }
@@ -38,6 +38,8 @@ export function WaitlistGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     fetchSettings()
+    const interval = window.setInterval(fetchSettings, 5000)
+    return () => window.clearInterval(interval)
   }, [pathname])
 
   if (loading) {

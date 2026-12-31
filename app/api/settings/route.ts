@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   try {
     const settings = await getSettings()
-    return NextResponse.json({
+    const response = NextResponse.json({
       waitlistActive: settings.active,
       countdownTarget: settings.countdownTarget || null,
       audioPath: settings.audioPath || '/bg_track.mp3',
@@ -14,13 +14,23 @@ export async function GET() {
       lockTitle: settings.lockTitle || 'DROP LOCKED',
       lockMessage: settings.lockMessage || '',
     })
+    response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
+    response.headers.set('CDN-Cache-Control', 'no-store')
+    return response
   } catch (error) {
     console.error('Error fetching settings:', error)
     return NextResponse.json({
-      waitlistActive: false,
+      waitlistActive: true,
       countdownTarget: null,
       audioPath: '/bg_track.mp3',
       lockVersion: 1,
+      lockTitle: 'DROP LOCKED',
+      lockMessage: 'Join the waitlist for early access.',
+    }, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'CDN-Cache-Control': 'no-store',
+      },
     })
   }
 }
