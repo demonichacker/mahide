@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const settings = await getSettings()
     const response = NextResponse.json({
-      waitlistActive: settings.active,
+      waitlistActive: true,
       countdownTarget: settings.countdownTarget || null,
       audioPath: settings.audioPath || '/bg_track.mp3',
       lockVersion: settings.lockVersion || 1,
