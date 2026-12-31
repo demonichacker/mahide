@@ -8,7 +8,10 @@ import Link from "next/link"
 import { ArrowRight, ArrowDown, Sparkles, Archive } from "lucide-react"
 
 export function LandingPage() {
-  const inStockProducts = products.filter((p) => p.availability === "in_stock")
+  const newArrivalIds = ["bloodline-short", "bloodline-beanie", "mahide-swag-tee"]
+  const newArrivalProducts = newArrivalIds
+    .map((id) => products.find((product) => product.id === id))
+    .filter((product): product is (typeof products)[number] => Boolean(product))
   const comingSoonProducts = products.filter((p) => p.availability === "coming_soon")
   const archivedProducts = products.filter((p) => p.availability === "archived")
 
@@ -134,7 +137,7 @@ export function LandingPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:flex md:flex-wrap md:justify-center md:gap-10">
-            {inStockProducts.map((product, index) => (
+            {newArrivalProducts.map((product, index) => (
               <motion.div
                 key={product.id}
                 initial={{ opacity: 0, y: 24 }}
